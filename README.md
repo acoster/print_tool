@@ -49,3 +49,23 @@ Use the `-c` / `--copies` flag:
 ```bash
 ./print_image.py photo.jpg --copies 2
 ```
+
+### 5. Show Printer Status
+Use `--info` to display battery, ink level, printhead cover state and active alerts. It can be combined with an image to check status before printing:
+```bash
+./print_image.py --info
+```
+
+### Image Processing
+Images are rotated according to their EXIF orientation, converted to RGB and scaled to the printhead height of 150px. A JPEG that is already a 150px-high RGB image is sent unmodified; pass `--force-scale` to always re-encode it.
+
+### Exit Codes
+`0` on success, `1` on any error, `2` for usage errors and `130` when cancelled with Ctrl-C.
+
+## Running Tests
+
+The protocol framing, status parsing and image preparation are covered by unit tests that run without a printer:
+```bash
+pip install -r requirements-dev.txt
+python3 -m pytest
+```
