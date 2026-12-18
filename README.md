@@ -49,3 +49,7 @@ Use the `-c` / `--copies` flag:
 ```bash
 ./print_image.py photo.jpg --copies 2
 ```
+
+## License
+
+Licensed under the [Apache License 2.0](LICENSE).
